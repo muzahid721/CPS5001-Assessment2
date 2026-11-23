@@ -20,4 +20,8 @@ public class Store {
     public String getLocation() {
         return location;
     }
+    @Override
+    public String toString() {
+        return storeId + " - " + storeName + " (" + location + ")";
+    }
 }
