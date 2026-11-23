@@ -27,6 +27,6 @@ public class Product {
     }
     @Override 
     public String toString() {
-        return productId + " - " + productName + " (" +category + ")" + " stock: " + stock;
+        return productId + " - " + productName + " (" + category + ")" + " stock: " + stock;
     }
 }
