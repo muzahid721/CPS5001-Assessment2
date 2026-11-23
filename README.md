@@ -1,0 +1,1 @@
+readme er kaj i eta keno banailam
