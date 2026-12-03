@@ -2,31 +2,33 @@ public class Product {
     private String productId;
     private String productName;
     private String category;
-    private int stock;
+    private String supplierId;
 
-    public Product(String productId, String productName, String category, int stock) {
+    public Product(String productId, String productName, String category, String supplierId) {
         this.productId = productId;
         this.productName = productName;
         this.category = category;
-        this.stock = stock;
+        this.supplierId = supplierId;
     }
+
     public String getProductId() {
         return productId;
     }
+
     public String getProductName() {
         return productName;
     }
+
     public String getCategory() {
         return category;
     }
-    public int getStock() {
-        return stock;
+
+    public String getSupplierId() {
+        return supplierId;
     }
-    public void setStock(int stock) {
-        this.stock = stock;
-    }
-    @Override 
+
+    @Override
     public String toString() {
-        return productId + " - " + productName + " (" + category + ")" + " stock: " + stock;
+        return productId + " - " + productName + " (" + category + ") supplier: " + supplierId;
     }
 }
