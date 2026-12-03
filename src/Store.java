@@ -3,6 +3,12 @@ public class Store {
     private String storeName;
     private String location;
 
+    private final Inventory inventory = new Inventory();
+
+    public Inventory getInventory() {
+        return inventory;
+    }
+
     public Store(String storeId, String storeName, String location) {
         this.storeId = storeId;
         this.storeName = storeName;
