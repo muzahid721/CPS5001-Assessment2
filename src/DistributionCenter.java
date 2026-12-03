@@ -4,6 +4,12 @@ public class DistributionCenter {
     private String centerName;
     private String location;
 
+    private final Inventory inventory = new Inventory();
+
+    public Inventory getInventory() {
+        return inventory;
+    }
+
     public DistributionCenter(String centerId, String centerName, String location) {
         this.centerId = centerId;
         this.centerName = centerName;
