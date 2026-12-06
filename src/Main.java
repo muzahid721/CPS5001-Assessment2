@@ -1,4 +1,8 @@
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Main {
 
@@ -85,6 +89,45 @@ public class Main {
         while (!live.isEmpty()) {
             System.out.println(live.poll());
         }
+        allocationDemo(now);
  
+    }
+        private static void allocationDemo(LocalDateTime now) {
+        System.out.println("\n===== Allocation: DC has 500 units, 5 stores need 750 =====");
+
+        AllocationStrategy[] strategies = {
+                new FcfsStrategy(), new ProportionalStrategy(), new PriorityGreedyStrategy()
+        };
+
+        for (AllocationStrategy strategy : strategies) {
+            // Fresh data for every strategy so the comparison is fair
+            DistributionCenter dc = new DistributionCenter("DC001", "Central Warehouse", "London");
+            dc.getInventory().addStock("P001", 500);
+
+            Map<String, Store> stores = new HashMap<>();
+            for (String id : new String[]{"S001", "S002", "S003", "S004", "S005"}) {
+                stores.put(id, new Store(id, "Store " + id, "London"));
+            }
+
+            List<ReplenishmentRequest> requests = new ArrayList<>();
+            requests.add(new ReplenishmentRequest("S001", "P001", 200, 80, 20.0, Priority.NORMAL, now, now.plusHours(72)));
+            requests.add(new ReplenishmentRequest("S002", "P001", 150, 5, 25.0, Priority.HIGH, now, now.plusHours(12)));
+            requests.add(new ReplenishmentRequest("S003", "P001", 100, 40, 10.0, Priority.LOW, now, now.plusHours(96)));
+            requests.add(new ReplenishmentRequest("S004", "P001", 200, 0, 30.0, Priority.CRITICAL, now, now.plusHours(6)));
+            requests.add(new ReplenishmentRequest("S005", "P001", 100, 20, 15.0, Priority.NORMAL, now, now.plusHours(48)));
+            for (ReplenishmentRequest r : requests) {
+                r.updateScore(now);
+            }
+
+            AllocationEngine engine = new AllocationEngine();
+            List<Allocation> plan = engine.run(strategy, dc, "P001", requests, stores);
+
+            System.out.println("\n" + strategy.getName() + ":");
+            for (Allocation a : plan) {
+                System.out.println("  " + a);
+            }
+            System.out.println("  DC left: " + dc.getInventory().getQuantity("P001")
+                    + " | waiting in backlog: " + engine.getBacklog().size());
+        }
     }
 }
