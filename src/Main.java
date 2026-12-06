@@ -96,7 +96,8 @@ public class Main {
         System.out.println("\n===== Allocation: DC has 500 units, 5 stores need 750 =====");
 
         AllocationStrategy[] strategies = {
-                new FcfsStrategy(), new ProportionalStrategy(), new PriorityGreedyStrategy()
+                new FcfsStrategy(), new ProportionalStrategy(), new PriorityGreedyStrategy(),
+                new WeightedFairShareStrategy(0.2)
         };
 
         for (AllocationStrategy strategy : strategies) {
@@ -127,7 +128,7 @@ public class Main {
                 System.out.println("  " + a);
             }
             System.out.println("  DC left: " + dc.getInventory().getQuantity("P001")
-                    + " | waiting in backlog: " + engine.getBacklog().size());
+                    + " | waiting in backlog: " + engine.getBacklog().size() + " | " + AllocationMetrics.summary(plan));
         }
     }
 }
