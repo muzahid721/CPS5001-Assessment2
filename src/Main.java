@@ -1,3 +1,5 @@
+import java.time.LocalDateTime;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -34,8 +36,55 @@ public class Main {
                 + dc1.getInventory().removeStock("P001", 1000));
 
         System.out.println("\nAll products:");
-        for (Product p : manager.getAllProducts()) {
+         for (Product p : manager.getAllProducts()) {
             System.out.println(p);
         }
+
+        // ---- Replenishment requests ordered by urgency.
+        LocalDateTime now = LocalDateTime.now();
+        RequestHeap queue = new RequestHeap();
+
+        ReplenishmentRequest r1 = new ReplenishmentRequest("S001", "P001", 50, 10, 10.0,
+                Priority.NORMAL, now, now.plusHours(24));
+        ReplenishmentRequest r2 = new ReplenishmentRequest("S002", "P001", 50, 50, 10.0,
+                Priority.NORMAL, now, now.plusHours(72));
+        ReplenishmentRequest r3 = new ReplenishmentRequest("S003", "P001", 50, 0, 10.0,
+                Priority.NORMAL, now, now.plusHours(48));
+
+        for (ReplenishmentRequest r : new ReplenishmentRequest[]{r1, r2, r3}) {
+            r.updateScore(now);
+            queue.insert(r);
+        }
+
+        System.out.println("\nProcessing requests by urgency:");
+        while (!queue.isEmpty()) {
+            System.out.println(queue.poll());
+        }
+
+
+        RequestHeap live = new RequestHeap();
+        ReplenishmentRequest a = new ReplenishmentRequest("S001", "P001", 50, 10, 10.0,
+                Priority.NORMAL, now, now.plusHours(24));
+        ReplenishmentRequest b = new ReplenishmentRequest("S002", "P001", 50, 50, 10.0,
+                Priority.NORMAL, now, now.plusHours(72));
+        ReplenishmentRequest c = new ReplenishmentRequest("S003", "P001", 50, 0, 10.0,
+                Priority.NORMAL, now, now.plusHours(48));
+        for (ReplenishmentRequest r : new ReplenishmentRequest[]{a, b, c}) {
+            r.updateScore(now);
+            live.insert(r);
+        }
+        System.out.println("\nMost urgent now: " + live.peek());
+
+        System.out.println("S002 escalated to CRITICAL: "
+                + live.updatePriority(b.getRequestId(), Priority.CRITICAL, now));
+
+        System.out.println("S003 cancels its request: " + live.remove(c.getRequestId()));
+        System.out.println("Cancel again (should be null): " + live.remove(c.getRequestId()));
+
+        System.out.println("Remaining requests in order:");
+        while (!live.isEmpty()) {
+            System.out.println(live.poll());
+        }
+ 
     }
 }
