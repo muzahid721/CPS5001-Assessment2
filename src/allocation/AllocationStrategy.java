@@ -1,4 +1,7 @@
+package allocation;
 import java.util.List;
+
+import model.ReplenishmentRequest;
 
 
 public interface AllocationStrategy {

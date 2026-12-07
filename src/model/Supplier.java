@@ -1,3 +1,4 @@
+package model;
 public class Supplier {
     private String supplierId;
     private String supplierName;
