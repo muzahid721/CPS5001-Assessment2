@@ -1,11 +1,17 @@
 package model;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 
-/** Stock held at ONE location (a store or a distribution centre). */
+
 public class Inventory {
-    private final Map<String, Integer> stock = new HashMap<>(); // productId -> quantity
+    private final Map<String, Integer> stock = new HashMap<>();
+    private final TreeMap<Integer, Set<String>> byQuantity = new TreeMap<>();
 
     public boolean addStock(String productId, int qty) {
         if (qty <= 0) {
@@ -13,10 +19,11 @@ public class Inventory {
         }
         int current = stock.getOrDefault(productId, 0);
         stock.put(productId, current + qty);
+        reindex(productId, current, current + qty);
         return true;
     }
 
-        public boolean removeStock(String productId, int qty) {
+    public boolean removeStock(String productId, int qty) {
         if (qty <= 0) {
             return false;
         }
@@ -29,7 +36,30 @@ public class Inventory {
         } else {
             stock.put(productId, current - qty);
         }
+        reindex(productId, current, current - qty);
         return true;
+    }
+
+
+    private void reindex(String productId, int oldQty, int newQty) {
+        if (oldQty > 0) {
+            Set<String> ids = byQuantity.get(oldQty);
+            ids.remove(productId);
+            if (ids.isEmpty()) {
+                byQuantity.remove(oldQty);
+            }
+        }
+        if (newQty > 0) {
+            byQuantity.computeIfAbsent(newQty, k -> new HashSet<>()).add(productId);
+        }
+    }
+
+    public List<String> getProductsBelow(int threshold) {
+        List<String> result = new ArrayList<>();
+        for (Set<String> ids : byQuantity.headMap(threshold).values()) {
+            result.addAll(ids);
+        }
+        return result;
     }
 
     public int getQuantity(String productId) {
