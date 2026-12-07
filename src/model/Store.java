@@ -1,3 +1,4 @@
+package model;
 public class Store {
     private String storeId;
     private String storeName;

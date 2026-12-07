@@ -1,3 +1,6 @@
+package allocation;
+import model.ReplenishmentRequest;
+
 public class Allocation {
     private final ReplenishmentRequest request;
     private final int requested;

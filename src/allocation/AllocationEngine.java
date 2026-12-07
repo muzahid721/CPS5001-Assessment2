@@ -1,5 +1,11 @@
+package allocation;
 import java.util.List;
 import java.util.Map;
+
+import model.DistributionCenter;
+import model.ReplenishmentRequest;
+import model.Store;
+import queue.RequestHeap;
 
 
 public class AllocationEngine {

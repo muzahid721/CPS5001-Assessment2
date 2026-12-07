@@ -1,7 +1,10 @@
+package catalogue;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import model.Product;
 
 /** Product catalogue: O(1) average lookup by product code. */
 public class InventoryManager {

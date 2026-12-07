@@ -1,5 +1,8 @@
+package allocation;
 import java.util.ArrayList;
 import java.util.List;
+
+import model.ReplenishmentRequest;
 
 
 public class WeightedFairShareStrategy implements AllocationStrategy {

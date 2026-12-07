@@ -1,3 +1,4 @@
+package model;
 public enum Priority {
     LOW(1), NORMAL(2), HIGH(3), CRITICAL(4);
 
