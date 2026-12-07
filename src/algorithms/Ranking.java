@@ -14,14 +14,14 @@ public final class Ranking {
         // utility class
     }
 
-    // Products by units sold, highest first. Merge sort, O(n log n); stable, so ties keep their order. */
+    // Products by units sold, highest first. Merge sort, O(n log n); stable, so ties keep their order. 
     public static List<Map.Entry<String, Integer>> productsByDemand(Map<String, Integer> unitsSold) {
         List<Map.Entry<String, Integer>> list = new ArrayList<>(unitsSold.entrySet());
         Sorting.mergeSort(list, (a, b) -> Integer.compare(b.getValue(), a.getValue()));
         return list;
     }
 
-    // Stores with the greatest total replenishment need. HashMap aggregation O(n) + quick sort O(s log s). */
+    // Stores with the greatest total replenishment need. HashMap aggregation O(n) + quick sort O(s log s). 
     public static List<Map.Entry<String, Integer>> storesByRequirement(List<ReplenishmentRequest> requests) {
         Map<String, Integer> totalByStore = new HashMap<>();
         for (ReplenishmentRequest r : requests) {
@@ -32,7 +32,7 @@ public final class Ranking {
         return list;
     }
 
-    // First k items of an already-sorted list. */
+    // First k items of an already-sorted list. 
     public static <T> List<T> topK(List<T> sorted, int k) {
         return new ArrayList<>(sorted.subList(0, Math.min(k, sorted.size())));
     }
