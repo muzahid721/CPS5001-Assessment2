@@ -1,0 +1,89 @@
+experiment,method,n,mean_ms,std_ms
+sort-random,merge sort,1000,0.8807,0.0779
+sort-random,quick sort (3-way),1000,0.6964,0.2660
+sort-random,Collections.sort,1000,1.3962,0.4259
+sort-already-sorted,merge sort,1000,0.1130,0.0167
+sort-already-sorted,quick sort (3-way),1000,0.2958,0.0453
+sort-already-sorted,Collections.sort,1000,0.0289,0.0008
+sort-many-duplicates,merge sort,1000,0.2079,0.0661
+sort-many-duplicates,quick sort (3-way),1000,0.1365,0.0125
+sort-many-duplicates,Collections.sort,1000,1.0160,0.6066
+sort-random,merge sort,10000,2.8418,0.3972
+sort-random,quick sort (3-way),10000,2.3033,0.2244
+sort-random,Collections.sort,10000,7.5676,1.5831
+sort-already-sorted,merge sort,10000,1.4920,0.4776
+sort-already-sorted,quick sort (3-way),10000,1.8202,0.3066
+sort-already-sorted,Collections.sort,10000,0.6798,0.4833
+sort-many-duplicates,merge sort,10000,1.9562,0.1426
+sort-many-duplicates,quick sort (3-way),10000,0.4678,0.0605
+sort-many-duplicates,Collections.sort,10000,3.7195,0.6744
+sort-random,merge sort,100000,31.4547,2.8406
+sort-random,quick sort (3-way),100000,18.7931,0.9164
+sort-random,Collections.sort,100000,26.9590,2.1288
+sort-already-sorted,merge sort,100000,11.7995,0.5488
+sort-already-sorted,quick sort (3-way),100000,13.2317,0.7038
+sort-already-sorted,Collections.sort,100000,0.8257,0.2962
+sort-many-duplicates,merge sort,100000,15.0500,2.6881
+sort-many-duplicates,quick sort (3-way),100000,2.5096,0.2700
+sort-many-duplicates,Collections.sort,100000,13.7039,0.6816
+sort-random,merge sort,1000000,536.3263,185.7284
+sort-random,quick sort (3-way),1000000,504.3007,100.0253
+sort-random,Collections.sort,1000000,436.9105,71.1230
+sort-already-sorted,merge sort,1000000,322.6317,17.6832
+sort-already-sorted,quick sort (3-way),1000000,416.6785,29.5306
+sort-already-sorted,Collections.sort,1000000,15.4782,0.4859
+sort-many-duplicates,merge sort,1000000,264.5279,13.6783
+sort-many-duplicates,quick sort (3-way),1000000,33.1096,1.5748
+sort-many-duplicates,Collections.sort,1000000,149.7311,3.6539
+queue,indexed binary heap,1000,6.4879,10.4110
+queue,sorted list (binary insert),1000,1.6462,0.6853
+queue,unsorted list (scan on poll),1000,3.0058,3.0875
+queue,indexed binary heap,5000,4.6925,0.9820
+queue,sorted list (binary insert),5000,2.3777,0.5858
+queue,unsorted list (scan on poll),5000,21.4479,1.5184
+queue,indexed binary heap,10000,10.4025,1.9415
+queue,sorted list (binary insert),10000,5.8833,1.0054
+queue,unsorted list (scan on poll),10000,100.2716,3.0072
+queue,indexed binary heap,20000,26.3152,2.9408
+queue,sorted list (binary insert),20000,15.0670,0.6363
+queue,unsorted list (scan on poll),20000,458.4181,28.2861
+queue,indexed binary heap,100000,283.3924,24.4402
+queue,indexed binary heap,1000000,5766.1362,354.4529
+below-threshold-x100,TreeMap index (headMap),1000,0.4844,0.0801
+below-threshold-x100,linear scan (no index),1000,2.5041,1.0885
+stock-update-x100k,Inventory (HashMap + TreeMap),1000,63.7164,11.6922
+stock-update-x100k,HashMap only,1000,4.3910,0.8147
+below-threshold-x100,TreeMap index (headMap),10000,0.3937,0.0166
+below-threshold-x100,linear scan (no index),10000,7.8446,0.7545
+stock-update-x100k,Inventory (HashMap + TreeMap),10000,72.3753,13.3579
+stock-update-x100k,HashMap only,10000,10.8489,2.5953
+below-threshold-x100,TreeMap index (headMap),100000,2.7875,4.0848
+below-threshold-x100,linear scan (no index),100000,276.8976,97.4981
+stock-update-x100k,Inventory (HashMap + TreeMap),100000,154.8741,23.4246
+stock-update-x100k,HashMap only,100000,48.6263,13.2248
+below-threshold-x100,TreeMap index (headMap),1000000,16.8651,6.5330
+below-threshold-x100,linear scan (no index),1000000,2063.0445,83.2168
+stock-update-x100k,Inventory (HashMap + TreeMap),1000000,186.6900,19.4515
+stock-update-x100k,HashMap only,1000000,63.5807,1.0119
+allocation,First-come-first-served,100,0.0336,0.0087
+allocation,Proportional share,100,0.2831,0.0224
+allocation,Priority greedy (heap),100,0.0765,0.0030
+allocation,Weighted fair share (min 20%),100,0.3094,0.0808
+allocation,First-come-first-served,1000,0.2338,0.0412
+allocation,Proportional share,1000,2.6781,3.3430
+allocation,Priority greedy (heap),1000,1.0373,0.0105
+allocation,Weighted fair share (min 20%),1000,1.2932,0.1494
+allocation,First-come-first-served,10000,2.0473,0.7629
+allocation,Proportional share,10000,3.4983,0.2196
+allocation,Priority greedy (heap),10000,14.2419,2.0721
+allocation,Weighted fair share (min 20%),10000,10.5183,2.6006
+allocation,First-come-first-served,50000,2.3151,0.5073
+allocation,Proportional share,50000,21.7891,5.9270
+allocation,Priority greedy (heap),50000,102.4557,12.9750
+allocation,Weighted fair share (min 20%),50000,26.0627,1.1669
+demand,build aggregates (one pass),17993,17.6244,7.6003
+demand,z-score spike detection,17993,0.4198,0.3154
+demand,build aggregates (one pass),179779,28.2066,4.0002
+demand,z-score spike detection,179779,1.5234,0.3506
+demand,build aggregates (one pass),1797062,510.4333,96.9042
+demand,z-score spike detection,1797062,8.8779,3.7476

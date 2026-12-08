@@ -1,7 +1,7 @@
 package allocation;
 import java.util.ArrayList;
 import java.util.List;
-
+import algorithms.Sorting;
 import model.ReplenishmentRequest;
 
 
@@ -38,17 +38,16 @@ public class ProportionalStrategy implements AllocationStrategy {
             used += give[i];
         }
 
-        int leftover = available - used;
-        while (leftover > 0) {
-            int best = 0;
-            for (int j = 1; j < n; j++) {
-                if (fraction[j] > fraction[best]) {
-                    best = j;
-                }
-            }
-            give[best]++;
-            fraction[best] = -1;
-            leftover--;
+        int leftover = available - used;                        // always fewer than n units
+        // Largest remainder: sort the indices once by fractional part (own merge sort, O(n log n))
+        // instead of scanning all n requests for every leftover unit (O(n * leftover) = O(n^2)).
+        List<Integer> order = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            order.add(i);
+        }
+        Sorting.mergeSort(order, (a, b) -> Double.compare(fraction[b], fraction[a]));
+        for (int k = 0; k < leftover; k++) {
+            give[order.get(k)]++;                               // each request gets at most one extra
         }
 
         for (int i = 0; i < n; i++) {

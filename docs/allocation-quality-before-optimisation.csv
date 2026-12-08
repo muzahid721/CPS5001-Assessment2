@@ -1,0 +1,17 @@
+strategy,n,urgency_weighted_fill,min_fill,jain_fairness,starved
+First-come-first-served,100,0.6802,0.0000,0.6622,33
+Proportional share,100,0.6660,0.6364,0.9999,0
+Priority greedy (heap),100,0.8033,0.0000,0.6612,33
+Weighted fair share (min 20%),100,0.8066,0.2921,0.9185,0
+First-come-first-served,1000,0.6668,0.0000,0.6708,329
+Proportional share,1000,0.6666,0.6364,0.9999,0
+Priority greedy (heap),1000,0.8118,0.0000,0.6764,323
+Weighted fair share (min 20%),1000,0.8028,0.2819,0.9157,0
+First-come-first-served,10000,0.6678,0.0000,0.6654,3346
+Proportional share,10000,0.6667,0.6364,0.9999,0
+Priority greedy (heap),10000,0.8062,0.0000,0.6663,3337
+Weighted fair share (min 20%),10000,0.8054,0.2741,0.9163,0
+First-come-first-served,50000,0.6657,0.0000,0.6659,16702
+Proportional share,50000,0.6667,0.6364,0.9999,0
+Priority greedy (heap),50000,0.8051,0.0000,0.6647,16766
+Weighted fair share (min 20%),50000,0.8050,0.2714,0.9168,0
