@@ -26,6 +26,11 @@ import model.ReplenishmentRequest;
 import model.Store;
 import model.Supplier;
 import queue.RequestHeap;
+import analysis.DemandAnalyser;
+import analysis.SalesGenerator;
+import model.SaleRecord;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 
 public class Main {
 
@@ -115,6 +120,8 @@ public class Main {
         allocationDemo(now);
 
         searchDemo();
+
+        demandDemo();
     }
         private static void allocationDemo(LocalDateTime now) {
         System.out.println("\n===== Allocation: DC has 500 units, 5 stores need 750 =====");
@@ -225,5 +232,79 @@ public class Main {
         Sorting.quickSort(quick, Comparator.naturalOrder());
         System.out.println("Merge sort correct: " + merged.equals(expected)
                 + " | Quick sort correct: " + quick.equals(expected));
+    }
+        private static void demandDemo() {
+        System.out.println("\n===== Demand analysis (simulated: 90 days, 20 stores, 100 products) =====");
+        LocalDate start = LocalDate.of(2026, 9, 1);
+        int days = 90;
+        SalesGenerator generator = new SalesGenerator(7);
+        List<SaleRecord> sales = generator.generate(20, 100, days, start, 5);
+        System.out.println("Sales records: " + sales.size());
+
+        DemandAnalyser analyser = new DemandAnalyser(sales, start, days);
+        System.out.println("Top 5 products:    " + analyser.topProducts(5));
+        System.out.println("Bottom 5 products: " + analyser.bottomProducts(5));
+        System.out.println("Consistently high-demand stores (above median in 90% of weeks): "
+                + analyser.consistentlyHighStores(0.9));
+
+        System.out.println("Weekday demand index (1.00 = average day):");
+        for (Map.Entry<DayOfWeek, Double> e : analyser.weekdayIndex().entrySet()) {
+            System.out.printf("  %-9s %.2f%n", e.getKey(), e.getValue());
+        }
+
+        // Spike detection, checked against the spikes the generator injected
+        List<String> spikes = analyser.detectSpikes(7, 3.0);
+        int found = 0;
+        for (String s : spikes) {
+            if (generator.getInjectedSpikes().contains(s)) {
+                found++;
+            }
+        }
+        System.out.println("Spikes detected (last 7 days, z > 3): " + spikes);
+        System.out.println("Injected: " + generator.getInjectedSpikes().size()
+                + " | correctly found: " + found + " | false alarms: " + (spikes.size() - found));
+
+        // Shortage risk: give every store some current stock, compare with recent demand
+        Random rnd = new Random(3);
+        Map<String, Store> stores = new HashMap<>();
+        for (int s = 1; s <= 20; s++) {
+            Store store = new Store(String.format("S%03d", s), "Store " + s, "UK");
+            for (int p = 1; p <= 100; p++) {
+                store.getInventory().addStock(String.format("P%04d", p), rnd.nextInt(120));
+            }
+            stores.put(store.getStoreId(), store);
+        }
+        List<Map.Entry<String, Double>> risks = analyser.shortageRisks(stores, 14, 2.0);
+        System.out.println("Store-products with under 2 days of cover: " + risks.size());
+        System.out.println("Most urgent 5:");
+        for (Map.Entry<String, Double> r : Ranking.topK(risks, 5)) {
+            System.out.printf("  %s  %.1f days left%n", r.getKey(), r.getValue());
+        }
+
+        Map<String, Integer> risksByStore = new HashMap<>();
+        for (Map.Entry<String, Double> r : risks) {
+            risksByStore.merge(r.getKey().split("\\|")[0], 1, Integer::sum);
+        }
+        System.out.println("Locations with most shortages: "
+                + Ranking.topK(Ranking.productsByDemand(risksByStore), 3));
+
+        // Close the loop: turn the 5 most urgent risks into replenishment requests
+        LocalDateTime now = LocalDateTime.now();
+        RequestHeap queue = new RequestHeap();
+        for (Map.Entry<String, Double> risk : Ranking.topK(risks, 5)) {
+            String[] parts = risk.getKey().split("\\|");
+            double rate = analyser.recentDailyDemand(parts[0], parts[1], 14);
+            int stock = stores.get(parts[0]).getInventory().getQuantity(parts[1]);
+            int need = (int) Math.ceil(rate * 7) - stock;               // top up to one week of cover
+            Priority priority = risk.getValue() < 1 ? Priority.CRITICAL : Priority.HIGH;
+            ReplenishmentRequest r = new ReplenishmentRequest(parts[0], parts[1], need, stock, rate,
+                    priority, now, now.plusHours(24));
+            r.updateScore(now);
+            queue.insert(r);
+        }
+        System.out.println("Auto-generated replenishment requests, most urgent first:");
+        while (!queue.isEmpty()) {
+            System.out.println("  " + queue.poll());
+        }
     }
 }
